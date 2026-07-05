@@ -1,0 +1,14 @@
+# Secrets — never commit real credentials
+.env
+
+# Generated reports and baselines
+*.csv
+*_baseline.json
+policy_baseline.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
