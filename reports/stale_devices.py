@@ -12,18 +12,18 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jamftk import JamfClient, JamfConfig  # noqa: E402
+from jamftk import client_from_env, write_csv  # noqa: E402
 from jamftk.util import parse_jamf_datetime  # noqa: E402
 
 INVENTORY_PATH = "/api/v1/computers-inventory"
 SECTIONS = ["GENERAL", "USER_AND_LOCATION"]
+FIELDNAMES = ["id", "name", "last_contact", "days_since_contact", "assigned_user", "email"]
 
 
 def main() -> int:
@@ -32,7 +32,7 @@ def main() -> int:
     parser.add_argument("--out", default="stale_devices.csv", help="Output CSV path.")
     args = parser.parse_args()
 
-    client = JamfClient(**vars(JamfConfig.from_env()))
+    client = client_from_env()
     now = datetime.now(timezone.utc)
 
     stale = []
@@ -59,11 +59,7 @@ def main() -> int:
     stale.sort(key=lambda r: r["days_since_contact"] if r["days_since_contact"] != "" else -1,
                reverse=True)
 
-    fieldnames = ["id", "name", "last_contact", "days_since_contact", "assigned_user", "email"]
-    with open(args.out, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stale)
+    write_csv(args.out, stale, FIELDNAMES)
 
     print(f"Found {len(stale)} device(s) stale for {args.days}+ days.")
     print(f"Wrote results to {args.out}")

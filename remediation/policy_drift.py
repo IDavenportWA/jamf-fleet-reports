@@ -23,7 +23,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jamftk import JamfClient, JamfConfig  # noqa: E402
+from jamftk import JamfClient, client_from_env, iter_policy_details  # noqa: E402
 
 # Fields that change on their own and would create noisy false positives.
 VOLATILE_KEYS = {"id", "self_service_icon"}
@@ -31,13 +31,7 @@ VOLATILE_KEYS = {"id", "self_service_icon"}
 
 def fetch_policies(client: JamfClient) -> dict[str, dict]:
     """Return {policy_id: policy_config} for every policy in the environment."""
-    stubs = client.get("/JSSResource/policies").json().get("policies", [])
-    policies: dict[str, dict] = {}
-    for stub in stubs:
-        pid = str(stub["id"])
-        detail = client.get(f"/JSSResource/policies/id/{pid}").json().get("policy", {})
-        policies[pid] = _strip_volatile(detail)
-    return policies
+    return {pid: _strip_volatile(detail) for pid, detail in iter_policy_details(client)}
 
 
 def _strip_volatile(obj: Any) -> Any:
@@ -112,7 +106,7 @@ def main() -> int:
     dif.add_argument("--baseline", default="policy_baseline.json")
 
     args = parser.parse_args()
-    client = JamfClient(**vars(JamfConfig.from_env()))
+    client = client_from_env()
 
     if args.command == "snapshot":
         return cmd_snapshot(client, args)

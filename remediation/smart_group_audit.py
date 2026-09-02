@@ -17,24 +17,21 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jamftk import JamfClient, JamfConfig  # noqa: E402
+from jamftk import JamfClient, client_from_env, iter_policy_details, write_csv  # noqa: E402
 
 GROUPS_PATH = "/api/v1/computer-groups"
+FIELDNAMES = ["id", "name", "member_count", "used_in_policy_scope", "flag_empty", "flag_unused"]
 
 
 def scoped_group_ids(client: JamfClient) -> set[str]:
     """Return the set of computer-group IDs referenced by any policy scope."""
     referenced: set[str] = set()
-    policies = client.get("/JSSResource/policies").json().get("policies", [])
-    for stub in policies:
-        pid = stub["id"]
-        detail = client.get(f"/JSSResource/policies/id/{pid}").json().get("policy", {})
+    for _pid, detail in iter_policy_details(client):
         scope = detail.get("scope", {}) or {}
         for group in scope.get("computer_groups", []) or []:
             referenced.add(str(group.get("id")))
@@ -52,7 +49,7 @@ def main() -> int:
     parser.add_argument("--out", default="smart_group_audit.csv", help="Output CSV path.")
     args = parser.parse_args()
 
-    client = JamfClient(**vars(JamfConfig.from_env()))
+    client = client_from_env()
 
     print("Collecting policy scopes...")
     referenced = scoped_group_ids(client)
@@ -74,12 +71,7 @@ def main() -> int:
             "flag_unused": not in_scope,
         })
 
-    fieldnames = ["id", "name", "member_count", "used_in_policy_scope",
-                  "flag_empty", "flag_unused"]
-    with open(args.out, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
+    write_csv(args.out, rows, FIELDNAMES)
 
     empty = sum(1 for r in rows if r["flag_empty"])
     unused = sum(1 for r in rows if r["flag_unused"])

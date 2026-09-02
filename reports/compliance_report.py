@@ -20,7 +20,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,7 +27,7 @@ from pathlib import Path
 # Allow running as a script from the repo root without installing the package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jamftk import JamfClient, JamfConfig  # noqa: E402
+from jamftk import client_from_env, write_csv  # noqa: E402
 from jamftk.util import meets_minimum_version, parse_jamf_datetime  # noqa: E402
 
 INVENTORY_PATH = "/api/v1/computers-inventory"
@@ -85,25 +84,21 @@ def main() -> int:
     parser.add_argument("--out", default="compliance_report.csv", help="Output CSV path.")
     args = parser.parse_args()
 
-    client = JamfClient(**vars(JamfConfig.from_env()))
+    client = client_from_env()
 
-    rows = []
-    section_params = [("section", s) for s in SECTIONS]
-    for record in client.get_paginated(
-        INVENTORY_PATH,
-        params={"sort": "general.name:asc", "section": SECTIONS},
-    ):
-        rows.append(evaluate(record, min_os=args.min_os, max_age_days=args.max_age_days))
+    rows = [
+        evaluate(record, min_os=args.min_os, max_age_days=args.max_age_days)
+        for record in client.get_paginated(
+            INVENTORY_PATH,
+            params={"sort": "general.name:asc", "section": SECTIONS},
+        )
+    ]
 
     if not rows:
         print("No computers returned from inventory.")
         return 1
 
-    fieldnames = list(rows[0].keys())
-    with open(args.out, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
+    write_csv(args.out, rows, list(rows[0].keys()))
 
     total = len(rows)
     compliant = sum(1 for r in rows if r["compliant"])

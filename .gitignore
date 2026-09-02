@@ -1,8 +1,10 @@
 # Secrets — never commit real credentials
 .env
 
-# Generated reports and baselines
+# Generated reports and baselines (the committed *_sample.csv files are the
+# exception — they show what the output looks like)
 *.csv
+!*_sample.csv
 *_baseline.json
 policy_baseline.json
 
