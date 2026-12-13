@@ -1,6 +1,8 @@
 # Jamf Fleet Reports
 
 [![test](https://github.com/IDavenportWA/jamf-fleet-reports/actions/workflows/test.yml/badge.svg)](https://github.com/IDavenportWA/jamf-fleet-reports/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/IDavenportWA/jamf-fleet-reports?label=release)](https://github.com/IDavenportWA/jamf-fleet-reports/releases/latest)
+[![changelog](https://img.shields.io/badge/changelog-keep_a_changelog-blue)](CHANGELOG.md)
 
 Python automation for **Jamf Pro** fleet operations: compliance reporting, stale
 device detection, smart group auditing, and policy drift detection. Built from
@@ -94,6 +96,10 @@ python -m audit.policy_drift diff --baseline baseline.json
   Remediation is left to reviewed Jamf policies, where it belongs.
 - **No secrets in code.** Credentials load from environment / `.env`, which is
   gitignored.
+
+## Versions
+
+Releases are tagged `vX.Y.Z` on the [releases page](https://github.com/IDavenportWA/jamf-fleet-reports/releases); what changed in each one is in the [changelog](CHANGELOG.md).
 
 ## Requirements
 

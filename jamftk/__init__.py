@@ -8,4 +8,4 @@ __all__ = [
     "JamfClient", "JamfAuthError", "JamfConfig",
     "client_from_env", "iter_policy_details", "write_csv",
 ]
-__version__ = "0.1.0"
+__version__ = "1.0.0"
