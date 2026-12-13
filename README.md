@@ -1,6 +1,6 @@
-# Jamf Fleet Toolkit
+# Jamf Fleet Reports
 
-[![test](https://github.com/IDavenportWA/jamf-fleet-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/IDavenportWA/jamf-fleet-toolkit/actions/workflows/test.yml)
+[![test](https://github.com/IDavenportWA/jamf-fleet-reports/actions/workflows/test.yml/badge.svg)](https://github.com/IDavenportWA/jamf-fleet-reports/actions/workflows/test.yml)
 
 Python automation for **Jamf Pro** fleet operations: compliance reporting, stale
 device detection, smart group auditing, and policy drift detection. Built from
@@ -28,6 +28,7 @@ overall compliance rate.
 ```bash
 python -m reports.compliance_report --min-os 14.0 --max-age-days 30 --out compliance.csv
 ```
+Example output (illustrative numbers):
 ```
 Fleet compliance report  (312 devices)
   Compliant:            287 (92.0%)
@@ -46,24 +47,24 @@ the assigned user so you know who to chase.
 python -m reports.stale_devices --days 45 --out stale.csv
 ```
 
-### `remediation/smart_group_audit.py`
+### `audit/smart_group_audit.py`
 Cross-references smart groups against policy scopes to flag groups with zero
 members and groups no policy actually uses.
 
 ```bash
-python -m remediation.smart_group_audit --out smart_group_audit.csv
+python -m audit.smart_group_audit --out smart_group_audit.csv
 ```
 
-### `remediation/policy_drift.py`
+### `audit/policy_drift.py`
 Snapshots all policy configuration to a JSON baseline, then diffs the live
 environment against it, reporting new, deleted, and field-level-changed policies.
 
 ```bash
 # capture a known-good baseline after a change-controlled release
-python -m remediation.policy_drift snapshot --baseline baseline.json
+python -m audit.policy_drift snapshot --baseline baseline.json
 
 # later, detect anything that drifted
-python -m remediation.policy_drift diff --baseline baseline.json
+python -m audit.policy_drift diff --baseline baseline.json
 ```
 
 ## Setup
@@ -74,8 +75,8 @@ python -m remediation.policy_drift diff --baseline baseline.json
 
 2. **Install and configure:**
    ```bash
-   git clone https://github.com/IDavenportWA/jamf-fleet-toolkit.git
-   cd jamf-fleet-toolkit
+   git clone https://github.com/IDavenportWA/jamf-fleet-reports.git
+   cd jamf-fleet-reports
    python3 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
    cp .env.example .env      # then fill in your instance URL and credentials
@@ -121,4 +122,4 @@ MIT — see [LICENSE](LICENSE).
 ## Author
 
 **Isaac Davenport** — IT Systems Engineer specializing in macOS fleet management and IAM
-[isaacdavenportwa.com](https://isaacdavenportwa.com) · [LinkedIn](https://www.linkedin.com/in/isaacdavenportwa)
+[isaacdavenportwa.dev](https://www.isaacdavenportwa.dev) · [LinkedIn](https://www.linkedin.com/in/isaacdavenportwa)

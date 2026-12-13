@@ -1,10 +1,8 @@
 # Secrets — never commit real credentials
 .env
 
-# Generated reports and baselines (the committed *_sample.csv files are the
-# exception — they show what the output looks like)
+# Generated reports and baselines: never commit fleet data
 *.csv
-!*_sample.csv
 *_baseline.json
 policy_baseline.json
 

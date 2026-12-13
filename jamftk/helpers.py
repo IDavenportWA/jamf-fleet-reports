@@ -1,4 +1,4 @@
-"""Shared glue for the report and remediation scripts.
+"""Shared glue for the report and audit scripts.
 
 Each script used to repeat the same three things: build a client from the
 environment, walk every policy's detail record, and write a list of dicts to

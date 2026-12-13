@@ -7,10 +7,10 @@ Jamf's UI cannot: "what changed, and when did someone change it?"
 
 Workflow:
     # Capture a known-good baseline (e.g. after a change-controlled release):
-    python -m remediation.policy_drift snapshot --baseline baseline.json
+    python -m audit.policy_drift snapshot --baseline baseline.json
 
     # Later, detect anything that drifted from it:
-    python -m remediation.policy_drift diff --baseline baseline.json
+    python -m audit.policy_drift diff --baseline baseline.json
 """
 
 from __future__ import annotations

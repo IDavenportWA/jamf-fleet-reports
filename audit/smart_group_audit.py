@@ -11,7 +11,7 @@ It cross-references:
   * policy scoping               (Classic  /JSSResource/policies + detail)
 
 Usage:
-    python -m remediation.smart_group_audit --out smart_group_audit.csv
+    python -m audit.smart_group_audit --out smart_group_audit.csv
 """
 
 from __future__ import annotations
