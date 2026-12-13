@@ -83,7 +83,7 @@ python -m audit.policy_drift diff --baseline baseline.json
    ```
 
 3. **Run any tool.** Reports write CSVs to the working directory. Nothing in this
-   toolkit modifies your Jamf environment — every tool is read-only.
+   toolkit modifies your Jamf environment - every tool is read-only.
 
 ## Design notes
 
@@ -117,9 +117,9 @@ Stdlib `unittest`, no Jamf instance needed: the client is tested against a fake 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## Author
 
-**Isaac Davenport** — IT Systems Engineer specializing in macOS fleet management and IAM
+**Isaac Davenport** - IT Systems Engineer specializing in macOS fleet management and IAM
 [isaacdavenportwa.dev](https://www.isaacdavenportwa.dev) · [LinkedIn](https://www.linkedin.com/in/isaacdavenportwa)
