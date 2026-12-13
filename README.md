@@ -1,5 +1,7 @@
 # Jamf Fleet Toolkit
 
+[![test](https://github.com/IDavenportWA/jamf-fleet-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/IDavenportWA/jamf-fleet-toolkit/actions/workflows/test.yml)
+
 Python automation for **Jamf Pro** fleet operations: compliance reporting, stale
 device detection, smart group auditing, and policy drift detection. Built from
 the day-to-day realities of running large macOS fleets, where the reports you
@@ -97,6 +99,14 @@ python -m remediation.policy_drift diff --baseline baseline.json
 - Python 3.9+
 - A Jamf Pro instance and an API Role & Client (a free
   [Jamf developer account](https://developer.jamf.com/) provides a sandbox)
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Stdlib `unittest`, no Jamf instance needed: the client is tested against a fake session (pagination, token reuse, 401 re-auth and retry, auth failure), plus the date/version parsing and CSV helpers. CI runs them on Python 3.10 and 3.12 on every push.
 
 ## Roadmap
 
